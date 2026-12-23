@@ -1,6 +1,8 @@
 # Turán exponents of layered graphs with bounded parent sets
 
-[Bernardo Quintero](https://orcid.org/0009-0001-4667-150X) · 23 December 2026
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25581231.svg)](https://doi.org/10.5281/zenodo.25581231)
+
+**Bernardo Quintero** · [ORCID: 0009-0001-4667-150X](https://orcid.org/0009-0001-4667-150X) · **DOI:** [`10.5281/zenodo.25581231`](https://doi.org/10.5281/zenodo.25581231) · **certXiv:** [certxiv:2612.00181](https://certxiv.org/abs/certxiv:2612.00181) · 23 December 2026
 
 [Read the paper](degeneracy.pdf) · [LaTeX source](degeneracy.tex) · [Cite this work](CITATION.cff) · [Repository](https://github.com/king-tero/layered-graph-turan-exponents)
 
