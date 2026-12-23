@@ -1,0 +1,5 @@
+{
+  "checks": [
+    {"run": "verify.py", "timeout_seconds": 120}
+  ]
+}

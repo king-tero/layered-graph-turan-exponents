@@ -1,0 +1,1042 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=27mm]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Turán exponents of layered graphs with bounded parent sets},pdfauthor={Bernardo Quintero},pdfsubject={Extremal graph theory}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\printdoi}[1]{\href{https://doi.org/#1}{doi:\,\nolinkurl{#1}}}
+\title{\bfseries Tur\'an exponents of layered graphs\\with bounded parent sets}
+\author{Bernardo Quintero}
+\date{23 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider a graph whose edges run between consecutive layers and in which each vertex has at most \(r\) neighbours in the preceding layer. For three layers we prove that the supremum of the Tur\'an exponents is \(2-1/(r+1)\). Connected graphs of arbitrarily large girth approach this value while keeping their maximum degree bounded independently of the girth. At any fixed depth we obtain an upper exponent of \(2-1/(r+2)\). The upper bounds use conditional resampling to handle overlapping parent sets. The lower examples use a binary incidence relation in which the final layer restricts the choices available in the middle one.
+\end{abstract}
+
+\section{The exponent forced by three layers}
+
+Degeneracy alone does not determine the Tur\'an exponent of a bipartite graph. More strongly, the exponent can exceed the bound predicted by the Erd\H{o}s--Simonovits degeneracy conjecture. Counterexamples were first obtained at degeneracy two~\cite[Chapter 10, Theorem 1.2]{openai} and then at every degeneracy \(r\ge2\)~\cite[Theorem 1.2 and Corollary 1.4]{fable}. How far apart can the exponents be? We give a sharp answer to the upper-end question for graphs built from three consecutive layers.
+
+Throughout, graphs are finite and simple. A copy means a subgraph and need not be induced. We write \(\operatorname{ex}(n,H)\) for the largest size of an \(H\)-free graph of order \(n\), where \(n\ge2\). The degeneracy is the maximum minimum degree over nonempty subgraphs. The girth of an acyclic graph is infinite. All constants implicit in \(O_H\) or \(\Omega_H\) may depend on the fixed forbidden graph.
+
+Let \(\mathcal C_{r,d}\) consist of graphs with disjoint layers \(L_0,\ldots,L_d\), whose edges join consecutive layers, such that every vertex in \(L_i\), for \(i>0\), has at most \(r\) neighbours in \(L_{i-1}\). Those neighbours are its parents. Empty layers and parentless vertices are allowed. Removing the layers in reverse order shows that these graphs are \(r\)-degenerate. We impose no bound on the number of children or on overlaps of parent sets.
+
+The following upper bound is proved by conditional resampling.
+\begin{theorem}\label{upper}
+For \(r\ge2\), every fixed \(H\in\mathcal C_{r,2}\) satisfies
+\[
+\operatorname{ex}(n,H)=O_H(n^{2-1/(r+1)}).
+\]
+For every fixed \(d\ge3\) and \(H\in\mathcal C_{r,d}\), we have
+\[
+\operatorname{ex}(n,H)=O_H(n^{2-1/(r+2)}).
+\]
+\end{theorem}
+
+The lower construction already works with three layers and allows large girth.
+\begin{theorem}\label{lower}
+For each integer \(r\ge2\) and \(\varepsilon>0\) there is \(C=C(r,\varepsilon)\) such that, for every integer \(g\ge3\), there is a fixed connected graph \(H\in\mathcal C_{r,2}\) of minimum degree and degeneracy \(r\), girth at least \(g\), maximum degree at most \(C\), and order at most \(C^g\), satisfying, for all sufficiently large \(n\),
+\[
+\operatorname{ex}(n,H)=\Omega_H(n^{2-1/(r+1)-\varepsilon}).
+\]
+Every vertex outside the first layer can be required to have exactly \(r\) parents.
+\end{theorem}
+
+For each fixed \(r\ge2\) and \(g\ge3\), let \(\mathcal C_{r,2}(g)\) denote the connected members of \(\mathcal C_{r,2}\) of minimum degree \(r\) and girth at least \(g\). The two theorems give
+\[
+\sup_{H\in\mathcal C_{r,2}(g)}\liminf_{n\to\infty}\log_n\operatorname{ex}(n,H)
+=\sup_{H\in\mathcal C_{r,2}(g)}\limsup_{n\to\infty}\log_n\operatorname{ex}(n,H)
+=2-\frac1{r+1}.
+\]
+The graph is fixed before \(n\) grows. For example, when \(r=2\) we can get arbitrarily close to \(5/3\) with three layers. Allowing any fixed number of layers gives an upper bound of \(7/4\). Whether a single three-layer graph attains its endpoint remains open.
+
+The earlier conjecture~\cite{erdos,es84} of Erd\H{o}s and Simonovits predicted \(O_H(n^{2-1/r})\) for every bipartite \(r\)-degenerate graph. Its history is recorded in~\cite{survey,problem}. The prior all-\(r\) counterexamples give the gain \(1/(28r^2)\) uniformly and gains approaching \(1/(8r^2)\) for large \(r\)~\cite{fable}. Here the gain approaches \(1/[r(r+1)]\) for each fixed \(r\), inside the three-layer class. The general upper bound remains \(2-1/(4r)\), due to Alon, Krivelevich and Sudakov~\cite[Theorem 3.5]{aks}. Our arbitrary-depth theorem requires consecutive layers and does not apply to all bipartite \(r\)-degenerate graphs.
+
+For graphs with maximum degree at most \(r\) on one side, the picture is different. Conlon and Lee conjectured a power improvement over \(2-1/r\) when \(K_{r,r}\) is absent~\cite[Conjecture 1.2]{cl}. Sudakov and Tomon proved the little-oh bound \(o(n^{2-1/r})\) under these hypotheses~\cite[Theorem 4]{st}. Thus large girth improves the one-sided bounded-degree bound, whereas our three-layer examples can exceed it. The converse relation between degeneracy and exponent also fails. Janzer constructed 3-regular bipartite graphs with upper exponent arbitrarily close to \(4/3\)~\cite[Theorem 1.4]{janzer}.
+
+At depth one, F\"uredi's theorem~\cite{furedi} gives the stronger exponent \(2-1/r\), even with one exceptional vertex on the bounded-degree side. If the last original layer is empty in a three-layer presentation, the enlarged graph is the double suspension of a one-sided bounded-degree graph. The recursion of Erd\H{o}s and Simonovits~\cite[Theorem 2]{es70} already gives exponent \(2-1/(r+1)\) in this case. F\"uredi and West proved the complexity-one case~\cite[Theorem 6]{fw}. Grzesik, Janzer and Nagy treated complexity two and arbitrary-depth blown-up trees~\cite[Definition 1.8 and Theorem 1.9]{gjn}. Their blocks may use an \(r\)-subset of one earlier block as parents. This differs from allowing arbitrary overlapping parent sets across an entire preceding layer. The final section gives a finite obstruction even if their parameter is increased to any fixed \(r'\). Jiang and Longbrake treated the more general tree-degenerate graphs~\cite{jl}.
+
+Wang and Yang's star-flip theorem also permits overlapping parent sets. Their one-step application~\cite[Corollary 1.6]{wy} recovers the one-sided bounded-degree theorem using substars of a common seed star. A star flip chooses a centre of degree between \(1\) and \(r\) in a live tree and adds a new vertex adjacent precisely to the centre's neighbours in that tree~\cite[Definition 1.3]{wy}. This comparison concerns the sampling arguments and makes no assertion about inclusion between the graph classes. Conditional resampling and likelihood truncation also occur in the contemporaneous work of Liu and Dai~\cite{ld}, on a different family of forbidden graphs.
+
+The complete bipartite case goes back to K\H{o}v\'ari, S\'os and Tur\'an~\cite{kst}. Related results on homomorphism densities include the theorem of Conlon, Fox and Sudakov for graphs with a vertex complete to the opposite part~\cite{cfs}, Kim, Lee and Lee's tree-arrangeable graphs~\cite[Theorem 1.1]{kll}, and Conlon, Kim, Lee and Lee's strong tree decompositions and branching-random-walk sampling~\cite[Theorem 1.2 and Section 2.1]{ckll}. These results count homomorphisms, which may identify vertices. Our sparse embedding theorem requires injectivity, so controlling collisions is an additional step.
+
+The next section proves a rectangular embedding theorem which implies Theorem~\ref{upper}. We then build the lower examples from binary alphabets and impose bounded degrees and girth by switches. The final construction quantifies a different tradeoff, keeping maximum degree at most \(2r+l\), with \(2r+1\) as the case \(l=1\). We finish with complete subset towers and the distinction between consecutive layers and general degeneracy.
+
+
+
+\section{A rectangular version}
+
+For a layered graph \(H\), define \(H^+\) by adding one vertex to each layer except \(L_0\). Join each added vertex to every vertex in the adjacent layers, including added vertices there. We call these added vertices anchors. The rectangular theorem embeds \(H^+\), so its upper bound also holds for \(H\).
+
+
+
+
+Assume \(d\ge2\) and allow a separate positive bound \(r_i\) on the
+number of parents at each step \(1\le i\le d\). Set \(r_0=0\), and put
+\[
+ s_i=r_i+\mathbf1_{\{i\ge2\}}+\mathbf1_{\{i<d\}},\qquad
+ u=\max_{i\ {\rm even}}s_i,\qquad v=\max_{i\ {\rm odd}}s_i .
+\]
+Thus \(u,v\ge2\). We use upper bounds on parent counts throughout,
+so empty levels or vertices without parents cause no difficulty.
+
+\begin{theorem}\label{rect} Let \(G\) be bipartite with parts of sizes \(a,b\).
+If there is no copy of \(H^+\) placing the even layers in the first
+part and the odd layers in the second, then
+\begin{equation}
+      e(G)=O_H\left(b a^{\,1-1/u}+a b^{\,1-1/v}\right).              \label{A4}
+\end{equation}
+
+\end{theorem}
+
+Theorem~\ref{upper} follows by using the same bound \(r\) at each positive
+level and passing to a bipartite subgraph with at least half the
+edges. We can pad shorter graphs by empty levels to have \(d\ge2\).
+
+The argument identifies three costs. Each parent can reveal one
+factor of inverse density about the previous anchor. Starting at
+the second step, that anchor has already been constrained to be a
+neighbour of its own predecessor. Except at the final step, the
+new image must itself be a neighbour of the next anchor. These are
+the two indicator terms in \(s_i\). With three layers no step pays
+both of them.
+
+Here is the sampling rule in brief. All vertices of a layer are
+sent to neighbours of a fresh anchor. If a child in the next layer
+sees only its parents' images, the conditional law of this anchor
+gives it a supply of valid images. Using that conditional law as
+a reference at the next step prevents any accumulation of the
+earlier costs.
+
+\subsection{A minimum-degree reduction}
+
+Suppose \eqref{A4} fails along a sequence with the ratio to its right-hand
+scale tending to infinity. With \(p=e(G)/(ab)\) we have
+\(a p^u,b p^v\to\infty\). Take an induced bipartite subgraph on nonempty subsets of the first and second parts, of sizes \(A,B\), respectively, maximizing its number of edges
+divided by \(\sqrt{AB}\). Let \(\rho\) be its density. Then
+\(\rho\sqrt{AB}\ge p\sqrt{ab}\). Consequently
+\[
+          A\rho^u\ge a p^u,\qquad B\rho^v\ge b p^v.
+\]
+Indeed \(A\rho^2\ge a p^2\) by \(B\le b\), and \(\rho\ge p\).
+The other inequality follows by symmetry.
+
+Each vertex on the first side has at least \(\rho B/2\) neighbours.
+Otherwise deleting it increases the objective, using
+\(1-\sqrt{1-1/A}\ge1/(2A)\) when \(A>1\).
+For \(A=1\) the degree assertion is automatic. The same reasoning
+applies to the other side. Work henceforth on this subgraph.
+Write \(n_i=A\) for even \(i\), \(n_i=B\) for odd \(i\), and
+\(q=\rho/2\). Every vertex opposite the part of level \(i\)
+has degree at least \(q n_i\), and
+\begin{equation}
+                         n_i q^{s_i}\to\infty                       \label{A5}
+\end{equation}
+for every level.
+
+\subsection{The sampling argument}
+
+Let \(h=|V(H^+)|\) and fix \(0<\eta<1/(8h)\). Write \(Z_i\)
+for the anchor placed in layer \(i+1\), for \(0\le i<d\).
+Write \(X_w\) for the image of an original vertex \(w\).
+Only original vertices count as parents in the sampling rules.
+
+Use a special symbol \(\bot\) for a failed draw, distinct from all host vertices. Call host vertices ordinary labels. We run the entire procedure even after failures
+or collisions. Let \(\mathcal F_i\) be the complete history of
+steps \(0,\ldots,i-1\), including their anchors and images. The initial history \(\mathcal F_0\) is trivial.
+
+\subsubsection{The forward rule}
+
+Before step \(i\) we have a reference law \(\pi_w\) on the host
+part for each \(w\in L_i\), determined by \(\mathcal F_i\).
+An invalid reference is represented by the zero measure.
+Initially take the uniform law on the whole first part.
+
+If \(i<d\), draw \(Z_i\) uniformly on the second part for \(i=0\),
+and uniformly on \(N(Z_{i-1})\) for \(i\ge1\).
+Use fresh randomness. For \(w\in L_i\) draw \(X_w\) from
+\(\pi_w\) conditioned on \(N(Z_i)\) if the mass there is at least
+\(\eta q\). Otherwise set \(X_w=\bot\).
+All these draws are independent given \(\mathcal F_i,Z_i\).
+In particular for every ordinary label \(x\)
+\begin{equation}
+     \Pr(X_w=x\mid\mathcal F_i,Z_i)\le(\eta q)^{-1}\pi_w(x).         \label{A6}
+\end{equation}
+At step \(d\) there is no new anchor. Use the reference laws directly
+and independently, with invalid references giving \(\bot\).
+
+\subsubsection{Forming the next reference}
+
+Fix \(1\le i\le d\) and a vertex \(w\in L_i\). Given \(\mathcal F_{i-1}\),
+let \(Q\) record the images of its \(j\le r_i\) distinct parents
+from the preceding step. Write \(P(t)\) for the probability of an
+ordinary tuple \(Q=t\) given this history, and put
+\[
+                    P_0(t)=\prod_{v\text{ parent of }w}\pi_v(t_v).
+\]
+For an empty tuple both quantities are one. For every possible
+\(Z_{i-1}=z\), conditional independence and \eqref{A6} give
+\[
+    \Pr(Q=t\mid\mathcal F_{i-1},Z_{i-1}=z)
+            \le(\eta q)^{-j} P_0(t).
+\]
+Overlaps with the parents of any other child do not enter this
+calculation.
+
+If \(Q\) contains \(\bot\) or \(P(Q)<\eta P_0(Q)\), declare the
+reference for \(w\) invalid. The second test rejects an ordinary
+tuple with probability at most \(\eta\), since \(\sum_t P_0(t)\le1\).
+Otherwise set
+\begin{equation}
+             \pi_w=\mathcal L(Z_{i-1}\mid \mathcal F_{i-1},Q).        \label{A7}
+\end{equation}
+Use only the realized \(Q\) and the earlier history \(\mathcal F_{i-1}\).
+In particular, conditioning on the revealed anchor itself would give
+a point mass and destroy the freedom to choose a fresh image.
+This conditional law is a function of information available before
+step \(i\). Its support is adjacent to every parent image, and when
+\(i\ge2\) it is also adjacent to \(Z_{i-2}\).
+
+On a valid tuple, \(P_0(Q)>0\), since the pointwise domination above would otherwise force \(P(Q)=0\). Given \(\mathcal F_{i-1}\), the largest atom of \(Z_{i-1}\) is
+at most \(1/(n_i q^{\mathbf1_{\{i\ge2\}}})\). The anchor is uniform on its whole part at the first step and uniform on a neighbourhood thereafter. Bayes' formula gives
+\[
+\pi_w(x)=\frac{\Pr(Z_{i-1}=x\mid\mathcal F_{i-1})\Pr(Q=t\mid\mathcal F_{i-1},Z_{i-1}=x)}{P(t)}.
+\]
+Substituting the numerator bound and \(P(t)\ge\eta P_0(t)\) yields
+\begin{equation}
+        \max_x\pi_w(x)
+        \le\frac{(\eta q)^{-j}}{\eta n_i q^{\mathbf1_{\{i\ge2\}}}}.  \label{A8}
+\end{equation}
+Here the parent reference probabilities cancel exactly. In particular
+the constants and powers of \(q\) from earlier applications of \eqref{A8}
+do not recur in the estimate.
+
+\subsection{Success and injectivity}
+
+The only remaining source of a fresh failure is low reference mass
+on the next neighbourhood. At step zero the minimum degree prevents it.
+At \(1\le i<d\), condition only on \(\mathcal F_{i-1},Q\)
+for the vertex in question, and suppose its reference is valid.
+The actual \(Z_{i-1}\) has law \eqref{A7} under this conditioning and
+\(Z_i\) is still a fresh uniform neighbour of it. Indeed, its law given the full history depends only on \(Z_{i-1}\), so averaging over the other images leaves that law unchanged. For each label \(z\)
+on the opposite side,
+\[
+    \Pr(Z_i=z\mid\mathcal F_{i-1},Q)
+       =\sum_{x\sim z}\frac{\pi_w(x)}{\deg(x)}
+       \le \frac{\pi_w(N(z))}{q n_{i+1}} .
+\]
+The total probability of labels with \(\pi_w(N(z))<\eta q\) is
+at most \(\eta\). The first failure cannot be due to an inherited
+\(\bot\). A union bound over fresh likelihood rejections and low-mass draws puts the probability of any failure at most \(2h\eta<1/4\).
+
+For injectivity condition instead on the entire history before
+each draw, revealing images within a layer in any fixed order.
+By \eqref{A6} and \eqref{A8} every ordinary atom at level \(i\) is at most
+\[
+                   \frac{C_H}{n_i q^{s_i}}=o(1) .
+\]
+This includes step zero by the uniform initial reference and step
+\(d\) by \eqref{A8} alone. The anchors also have vanishing maximum atom
+by the uniform choices, minimum degree and \eqref{A5}. Here \(C_H\) denotes a fixed constant depending on the layered graph. The interior exponent is \(j+1+\mathbf1_{\{i\ge2\}}\le s_i\), and the terminal exponent is \(j+1\le s_d\). Conditional independence makes the same bound valid after revealing earlier images in a layer. With finitely
+many draws the probability of any ordinary collision is \(o(1)\).
+These are estimates in the original experiment, before restricting
+to the outcomes without failures.
+
+For sufficiently large hosts, the probability of success and no collision is at least \(3/4-o(1)>0\). We obtain an injective choice of all images, including the anchors. The supports
+in \eqref{A7} give all original edges. Consecutive anchors are adjacent.
+Each \(Z_i\) is adjacent to the original vertices in \(L_i\)
+by the forward rule, and in \(L_{i+2}\), when present, by the
+support statement after \eqref{A7}. Thus we have embedded \(H^+\).
+This proves \eqref{A4}. 
+
+
+
+\section{The binary alphabet}
+
+The lower examples belong to a subclass \(\mathcal L_r\) of \(\mathcal C_{r,2}\). Write its layers as \(P,V,W\), partition \(P=P_1\cup\cdots\cup P_r\), and give every middle vertex one parent in each \(P_i\). Every vertex of \(W\) has at most \(r\) neighbours, whose parent sets are pairwise disjoint. Girth at least six ensures the latter condition. The construction below produces minimum degree exactly \(r\), since the final layer is nonempty and its vertices have degree \(r\).
+
+
+
+
+All logarithms in this construction are to base two. We give the lower bound with exponent \(2-1/\alpha\), where
+\[
+             0<\delta<1/2,\qquad \alpha=s-\delta,\qquad s=r+1.
+\]
+Choose \(\delta\) small enough in terms of \(\varepsilon\).
+To state a flexible host construction we allow a different exponent \(\beta>0\)
+for the host part receiving \(P,W\). For Theorem~\ref{lower} take
+\(\beta=\alpha\).
+
+Put \(K=k+1\) for a large integer \(k\). Use the same alphabet
+\(\mathcal A=\mathbb F_2^k\times\mathbb F_2\) on both sides.
+The incidence rule is
+\begin{equation}
+             (x,a)\sim(y,b)\quad\Longleftrightarrow\quad
+                     a+b=x\cdot y\quad\text{in }\mathbb F_2 .          \label{L4}
+\end{equation}
+It has density \(1/2\) and constant degree \(2^k\). The two symbols
+\((y,0),(y,1)\) have no common neighbour. Therefore a collection of
+symbols in which every pair has a common neighbour is contained in
+the graph of some Boolean function. Call such a graph a selector \(S\).
+It has \(2^k\) elements, and there are \(2^{2^k}\) choices. This
+explains why we will attach the last layer.
+
+For a selector \(S\) and a tuple \(T\) of \(r\) parent symbols, put
+\[
+   \phi_S(T)=\log\max(1,|S\cap N(T)|),
+\]
+where \(N(T)\) denotes the common neighbourhood in \eqref{L4}. In particular
+\(0\le\phi_S\le K\).
+
+\subsection{The cost of the middle symbol}
+
+Set \(\eta=\delta/(32s^2)\). For a probability distribution on the
+alphabet, call a vector \(x\in\mathbb F_2^k\) heavy if the combined
+mass of its two symbols is greater than \(2^{-k/2}\). Call the
+distribution regular if all heavy vectors together carry at most
+\(\eta\) mass.
+
+\begin{lemma}\label{alphabet} If \(T\) consists of independent draws from any \(r\)
+regular distributions, for every selector \(S\) we have
+\begin{equation}
+                 \mathbb E\phi_S(T)\le K-s+\delta/16+rs\eta          \label{L5}
+\end{equation}
+for \(k\) sufficiently large in terms of \(r,\delta\).
+
+\end{lemma}\begin{proof} Condition on all draws being light. The resulting laws
+are still independent and each vector has mass at most \(2^{1-k/2}\).
+For such a law \(\mu\) put
+\[
+              F(y)=\mathbb E_{(x,a)\sim\mu}(-1)^{a+x\cdot y}.
+\]
+Averaging over uniform \(y\), character orthogonality gives
+\[
+ \mathbb E_y F(y)^2=\sum_x(\mu(x,0)-\mu(x,1))^2\le2^{1-k/2}.
+\]
+If \(S\) is the graph of \(f\), the probability of meeting its symbol at \(y\) in one test equals
+\[
+\frac{1+(-1)^{f(y)}F(y)}2.
+\] Replacing these
+\(r\) probabilities by \(1/2\), one at a time in their product, makes
+an average error at most \(r2^{-k/4}\) by Cauchy–Schwarz. Hence
+\[
+ \mathbb E\max(1,|S\cap N(T)|)\le 1+2^k(2^{-r}+r2^{-k/4})
+\]
+under the conditioning. The logarithm of the right side is at most
+\(k-r+\delta/16=K-s+\delta/16\) for large \(k\). Jensen bounds the
+expected logarithm by the same value. The conditioning fails with
+probability at most \(r\eta\), where using \(K\) instead costs at most
+\(s\) extra bits. \end{proof}
+
+\subsection{The host}
+
+Fix \(k\) large enough for Lemma~\ref{alphabet}, \(K>\max(\alpha,\beta)\) and
+\(\eta^2 k/2>\beta+4\). Make a bipartite graph on two copies of
+\(\mathcal A^m\) by requiring \eqref{L4} in every coordinate. Retain each
+word independently with probabilities
+\[
+             2^{(\beta-K)m}\quad\text{on }X,\qquad
+             2^{(\alpha-K)m}\quad\text{on }Y .
+\]
+Only \(m\) will tend to infinity once the forbidden graph is fixed.
+With probability tending to one the two orders and the edge count
+are asymptotic to
+\begin{equation}
+                     2^{\beta m},\quad 2^{\alpha m},\quad
+                     2^{(\alpha+\beta-1)m},                         \label{L6}
+\end{equation}
+respectively. Indeed the product graph is regular of density \(2^{-m}\).
+For the edges, the variance divided by the squared mean is at most
+the sum of the reciprocals of the three quantities in \eqref{L6}, by counting
+pairs of edges with a shared endpoint. The two order estimates follow
+from the binomial variance bound.
+
+\begin{lemma}\label{regular} For all sufficiently large fixed \(l\), with probability
+tending to one every ordered list of \(l\) distinct retained words
+in \(X\) has regular empirical symbol distribution in all but at most
+\(\eta m\) coordinates.
+
+\end{lemma}\begin{proof} For a uniformly random column of \(l\) independent alphabet
+symbols, irregularity requires more than \(\eta l\) entries whose
+vectors belong to a set of size at most \(2^{k/2}\). By the union
+bound over vector sets and index sets its probability is at most
+\(2^{2^k+l-\eta lk/2}\). For \(m\) columns the expected number of
+exceptional lists with distinct words after retention is therefore
+at most
+\[
+            2^{\beta lm+m+\eta m(2^k+l-\eta lk/2)}=o(1).
+\]
+Here we used independence of retention on distinct words. We counted
+all ordered arrays, including repetitions, only to upper-bound the
+number of possible distinct arrays before retention. The exponent is
+negative with size linear in \(m\) for large fixed \(l\) by our choice
+of \(k\). \end{proof}
+
+\subsection{A criterion for the forbidden graph}
+
+Let \(h(u)=-u\log u-(1-u)\log(1-u)\) and choose \(0<\tau<1/2\)
+so small that \(h(\tau)+K\tau\le\delta/16\).
+Consider a fixed graph in \(\mathcal L_r\) with \(|P_i|=l\) and
+\(|V|=M\). Take \(l\) large enough for Lemma~\ref{regular} and require
+\begin{equation}
+                \beta r l+2^k\le\delta M/8 .                         \label{L7}
+\end{equation}
+We ask for two properties.
+
+\begin{enumerate}
+\item For any assignment of symbols to \(P\) and any selector \(S\),
+   the average of \(\phi_S\) on the parent tuples of \(V\) is at most
+   the average on the full product \(P_1\times\cdots\times P_r\)
+   plus \(\delta/16\).
+\item For any assignment of symbols to \(V\) in which vertices sharing
+   a neighbour in \(W\) have symbols with a common neighbour in \eqref{L4},
+   some selector contains all but at most \(\tau M\) of the assigned
+   symbols, counting positions.
+
+\end{enumerate}
+\begin{lemma}\label{criterion} With these properties the random graph in the product-host construction
+contains, with probability tending to zero, a copy respecting
+\(P,W\) in \(X\) and \(V\) in \(Y\).
+
+\end{lemma}\begin{proof} Restrict to potential injections of \(P\) whose \(r\) lists
+satisfy Lemma~\ref{regular}. This suffices up to an event of probability \(o(1)\).
+For any prescribed sequence of selectors, consider the cost
+\(\phi_S\) for each middle position in each coordinate. At all but
+\(r\eta m\) coordinates, property 1 and Lemma~\ref{alphabet} bound its average over
+the middle positions by \(K-s+\delta/8+rs\eta\). At the remaining
+coordinates use \(K\). The overall average is at most
+\[
+          K-s+\delta/8+2rs\eta\le K-s+\delta/4 .
+\]
+
+In any actual embedding property 2 supplies one selector per
+coordinate. Allow \(2^{2^k m}\) choices of them. At each coordinate
+there are at most \(2^{h(\tau)M}\) choices for the exceptional
+positions, by the binomial bound (or by weighting subsets with
+Bernoulli parameter \(\tau\)). Allow all \(2^K\) symbols at
+each such position. At the others the number of choices is at
+most \(2^{\phi_S}\). We may now ignore all of \(W\).
+
+Multiply the resulting count of possible injections by the retention
+probabilities for the \(rl+M\) distinct vertices. There were at most
+\(2^{Kmrl}\) assignments to \(P\) before retention. Thus the expected
+number of eligible retained injections of the first two layers is
+at most
+\[
+   2^{\,m\{\beta r l +2^k+
+      M[K-s+\delta/4+h(\tau)+K\tau+\alpha-K]\}}=o(1)
+\]
+by \eqref{L7} and \(\alpha=s-\delta\). This is a first-moment calculation
+on fixed arrays, without conditioning the retention variables on
+the conclusion of Lemma~\ref{regular}. \end{proof}
+
+\subsubsection{A concrete example}
+
+Take \(V=P_1\times\cdots\times P_r\) with its natural parents.
+For each pair of tuples differing in every position add a vertex of
+\(W\) adjacent to that pair. Then property 1 holds with zero error.
+A tuple meets at most \(rl^{r-1}\) tuples in at least one position.
+If the two symbols \((y,0),(y,1)\) both occur, each occurs at most
+\(rl^{r-1}\) times, by comparison with one occurrence of the other.
+Keeping the more frequent bit for every \(y\) proves property 2 for
+large \(l\). This gives the lower exponent already without any
+randomness in the choice of \(H\).
+
+For the balanced application take \(\beta=\alpha\). When \(H\) is
+connected with an edge, two applications of Lemma~\ref{criterion} exclude both
+orientations. Given large \(n\), choose the largest \(m\) with
+\(4\cdot 2^{\alpha m}\le n\). By \eqref{L6} some realization has at most
+\(n\) vertices and \(\Omega(n^{2-1/\alpha})\) edges. Pad with isolated
+vertices. Choosing \(\delta\) so that \(1/\alpha<1/s+\varepsilon\)
+gives the asserted exponent.
+
+\subsection{Bounded degrees and arbitrary girth}
+
+We construct graphs satisfying the same two properties with all
+degrees bounded independently of \(g\). We first obtain the inequalities
+with room to spare, then change a small fraction of edges to impose
+the geometric conditions.
+
+\subsubsection{The random graph}
+
+Let \(B,J\) be large positive integers fixed below, \(B\ge r\).
+Take \(|P_i|=l\), \(|V|=M=Bl\), and \(J\) groups \(W_j\) of
+\(M/r\) vertices each. Take \(l\) divisible by \(r\).
+Give each vertex of \(P_i\) exactly \(B\) labelled slots, and each
+vertex of \(W_j\) exactly \(r\) labelled slots. Each group \(P_i\)
+or \(W_j\) thus has \(M\) slots. Independently for each group choose
+a uniform bijection from \(V\) to its slots. Join each \(v\) to the
+owner of its assigned slot. The graph is simple since the groups
+are disjoint.
+
+We use the following elementary concentration bound. For a real-valued function of \(j\) independent uniform permutations of \(M\) objects, if one transposition changes the value by at most \(c>0\), a one-sided deviation \(u>0\) from
+its mean has probability at most \(\exp(-u^2/(2jMc^2))\).
+Indeed expose the permutations one image at a time. Two possible
+values of the next image have completions coupled by one transposition.
+The conditional-expectation martingale thus has increments bounded
+by \(c\), giving the bound by Azuma's inequality.
+
+Fix a symbol assignment to \(P\) and a selector. The sum over \(V\)
+in property 1 has mean \(M\) times the product average and changes
+by at most \(2K\) per transposition. With probability tending to one
+as \(l\to\infty\) the error in the average is at most \(\delta/32\)
+simultaneously for all choices, once \(B\) is large enough.
+Indeed there are at most \(2^{Krl+2^k}\) choices, and the tail bound
+for one choice is \(2\exp(-c_1M)\) for \(c_1=c_1(r,\delta,K)>0\).
+Choose \(B\) also large enough that \(\beta r/B<\delta/8\)
+and \(2K/B<\delta/64\).
+
+Set \(\nu=\tau/2^k\). For disjoint subsets \(A,A'\) of \(V\),
+each of size at least \(\nu M\), count vertices of \(W\) meeting
+both sets. For each such vertex the first two slots already give
+probability at least \(\nu^2\), by sending them to \(A,A'\) in that
+order under the inverse permutation. The expected count is at
+least \(JM\nu^2/r\). A transposition changes it by at most two.
+The probability of falling below \(JM\nu^2/(2r)\) is at most
+\(\exp(-c_2JM)\) for \(c_2=c_2(r,\nu)>0\).
+Here \(r\ge2\) allows us to use the first two slots. The disjointness of the two sets gives probability \(|A||A'|/[M(M-1)]\ge\nu^2\). Fix \(J\) sufficiently large. With probability tending to one the
+lower bound holds for all pairs by a union bound over \(3^M\) choices.
+
+As long as each of the counts stays positive, property 2 follows.
+Indeed the two conflicting symbols over the same vector cannot
+both occur at least \(\nu M\) times, since their position sets
+would meet a common vertex of \(W\). Retain the more frequent bit
+over each vector. The total number of discarded positions is at
+most \(2^k\nu M=\tau M\).
+
+\subsubsection{Enforcing girth and connectedness}
+
+Write \(d=\max(g,6)\) and require \(M\ge4d\). The expected number
+of cycles shorter than \(d\) is at most \(C_0^d\), for a constant
+depending only on the fixed degrees and the number of groups.
+For a cycle of length \(2j<d\), list \(j\) middle and \(j\) outer
+vertices in order in at most \(M^j((r+J)M)^j\) ways. Specify the
+\(2j\) slots in at most \(B^{2j}\) ways. Requirements incompatible
+with a bijection give probability zero, and compatible requirements
+have probability at most \((M-2j)^{-2j}\) by exposing their distinct
+assignments. Sum over \(j\). By Markov's inequality we may therefore
+assume at most \(2C_0^d\) short cycles, simultaneously with both
+concentration conclusions for sufficiently large \(M\).
+
+Take an edge \(vu\) of a short cycle with \(v\in V\). In the
+same outer group take an edge \(v'u'\) off every short cycle,
+with both endpoints at distance at least \(d\) from both endpoints
+of \(vu\). At most \(2dC_0^d\) edges are forbidden by cycles and
+at most \(C_1^d\) by distance, since the degrees are bounded.
+The group has \(M\) edges, so we can do this for \(M\) large
+enough. Interchange the slots of \(v,v'\) in that group.
+
+This destroys the given cycle and creates no short cycle. A cycle
+through just one new edge would have to traverse the old separation.
+With two new edges the two old paths either traverse that separation
+or one of them connects \(v'\) to \(u'\) without the old edge.
+The latter path has length at least \(d-1\). Repeat until no short
+cycles remain, using at most \(2C_0^d\) transpositions in total.
+
+To connect components, note that in each component the subgraph induced by \(P_1\cup V\cup P_2\) is nonempty and has minimum degree at least two.
+It contains a cycle and the cycle has an edge to \(P_1\).
+Switch two such edges from different components. Neither is a
+bridge, so the components merge. Any new cycle uses both new edges
+and has length at least \(2d\). Each component had at least \(B\)
+middle vertices, giving at most \(M/B\) further switches, all in the first parent group, leaving every \(W_j\) unchanged.
+
+The change to any average in property 1 is bounded by
+\(4K C_0^d/M+2K/B\), which we keep below \(\delta/32\). Each count
+for property 2 drops by at most \(4C_0^d\), which we keep below
+\(JM\nu^2/(2r)\). All requirements, including \eqref{L7}, are satisfied
+by taking \(M\) the least multiple of \(rB\) above \(C_2^d\) with
+\(C_2\) sufficiently large independently of \(g\). The degrees of
+\(P,V,W\) are \(B,r+J,r\), respectively. Girth at least six ensures
+the parent disjointness in \(\mathcal L_r\). This proves Theorem~\ref{lower}
+after increasing \(C\) to cover the order and maximum degree. This uses \(d=\max(g,6)\le2g\), so one constant independent of \(g\) suffices. 
+
+
+
+\subsection{Both orientations in a rectangle}
+
+For a bipartite host with parts of sizes \(a,b\), let
+\(z(a,b;F)\) denote the maximum number of edges avoiding \textbf{every}
+copy of \(F\), allowing either orientation. Fix integers \(r\ge2\) and \(g\ge3\). Take two disjoint copies
+of a connected \(H\in\mathcal L_r\) with minimum degree \(r\)
+and girth at least \(g\), and join the copies of some chosen
+middle vertex by one edge. Write \(\mathcal D_{r,g}\) for this
+family of graphs \(F\). They remain connected, bipartite and of
+girth at least \(g\). Their minimum degree and degeneracy are \(r\).
+Indeed, the minimum degree is at least \(r\), and one may delete \(W\),
+the middle vertices outside the joining edge, then the parents and
+finally the two endpoints, always at degree at most \(r\).
+
+\begin{corollary}\label{rectangle} For any real \(\lambda\ge1\),
+\[
+ \sup_{F\in\mathcal D_{r,g}}\liminf_{N\to\infty}
+   \log_N z(N,\lfloor N^\lambda\rfloor;F)
+ =\sup_{F\in\mathcal D_{r,g}}\limsup_{N\to\infty}
+   \log_N z(N,\lfloor N^\lambda\rfloor;F)
+ =\lambda+1-\frac1{r+1}.
+\]
+The graph used for a lower bound can depend on \(r,g,\lambda\) and
+the desired accuracy, but is fixed before \(N\) grows.
+
+\end{corollary}\begin{proof} Write \(s=r+1\) and \(x=N\le y=\lfloor N^\lambda\rfloor\). For the
+upper bound suppose the number of edges divided by \(y x^{1-1/s}\)
+is unbounded and pass to a sequence along which this ratio diverges.
+By \eqref{A4} with \(u=v=r+1\) we can embed \(H\) in either orientation. We
+explain why the joining edge can also be imposed.
+
+A host vertex is robust if for every set of at most \(|H|\) other
+vertices there is a copy of \(H\) avoiding the set and taking the
+chosen middle vertex to that host vertex. For each nonrobust vertex
+fix one blocking set witnessing failure. Suppose a positive fraction
+of the edges touch nonrobust vertices on one given side, along a
+subsequence. Discard the edges from these vertices to their own
+blocking sets, losing at most \(|H|y\) edges.
+
+Mark every vertex independently with probability \(1/2\). On the
+given side keep only marked nonrobust vertices whose entire blocking
+sets are unmarked. On the other side keep the marked vertices. Each
+remaining edge in question survives with probability at least
+\(2^{-|H|-2}\). For some marking the resulting graph still exceeds
+the bound \eqref{A4} with the middle layer on the given side. This yields
+a copy avoiding its own root's blocking set, a contradiction.
+Thus all but a vanishing fraction of the edges join two robust
+vertices. Fix such an edge. Embed the first copy avoiding the second
+endpoint and the second copy avoiding the first copy.
+
+For the lower bound use the binary-alphabet construction and its bounded-degree switching argument with \(\beta=\lambda\alpha\),
+taking the part of size \(N\) as \(Y\). Any copy of \(F\) would put one
+of the two chosen middle vertices in \(Y\), which by connectedness
+puts that whole middle layer in \(Y\). Lemma~\ref{criterion} excludes this with
+probability tending to one. Choose the largest \(m\) such that
+\(4\cdot 2^{\alpha m}\le N\). The sizes in \eqref{L6} fit both parts
+with room to spare, giving after padding
+\(\Omega(N^{\lambda+1-1/\alpha})\) edges. Now let \(\delta\)
+be arbitrarily small in the choice of \(F\). \end{proof}
+
+\section{A quantitative maximum-degree constraint}
+The preceding construction keeps the maximum degree independent of girth, with a constant depending on the desired exponent. We now prescribe a much smaller degree bound. The entropy method uses correlations of signs and fractional powers of partition functions. It yields an explicit gain even at maximum degree five.
+\begin{theorem}\label{degree}
+Let \(r\ge2\), \(g\ge3\), and \(1\le l\le r\) be integers, and set \(\xi=l/(r+l)\). There is a connected bipartite graph \(H\) of minimum degree and degeneracy \(r\), girth at least \(g\), maximum degree at most \(2r+l\), and order at most \((Kr)^{Kg}\), where \(K\) is absolute, such that
+\begin{equation}
+\operatorname{ex}(n,H)=\Omega_H(n^{2-1/r+\xi/(16r^2)}).\label{BB1}
+\end{equation}
+Given \(0<\epsilon<1\), the coefficient \(1/16\) can be replaced by \((1-\epsilon)/8\) for all sufficiently large \(r\), uniformly in \(l\), with \(K=K(\epsilon)\).
+\end{theorem}
+Taking \(l=1\) gives maximum degree \(2r+1\). In particular, degeneracy two and maximum degree five permit the lower exponent \(3/2+1/192\) at any prescribed girth. We make no optimality claim for this degree bound.
+
+
+\subsection{A scalar bound for powers close to one}
+
+All logarithms through the end of the bounded-degree construction are natural. Put \(f(t)=\log\cosh t\). If \(S\) is a sum of \(r\) independent signs of mean \(u\), define
+\[
+F_\theta(u,b)=\theta^{-1}\log\mathbb E_u\exp(\theta f(hS/r+b)).
+\] Take
+\[
+  B=(r+l)/r,\quad D=1+\tau\xi,\quad \theta=D/B,\quad
+  \alpha=1/r-c\xi/r^2 ,
+\]
+where \(\tau=1/1000,\ c=1/16\) in \eqref{BB1}. In the second version \(c=(1-\epsilon)/8\)
+and we take a sufficiently small fixed \(\tau>0\). We have
+\(0<\theta<1\) and \(1-\theta\ge(1-\tau)\xi\).
+Use \(h=11/20\) for \(r=2\), and \(h=1/2-\tau\) for \(r\ge3\).
+The scalar inequalities needed below are
+\begin{equation}
+ F_\theta(u,wv)-wv^2\le F_*+ku^2-Dk v^2,\quad
+ F_*:=F_\theta(0,0),\quad f(\alpha h)/\alpha\ge F_*+10\delta\xi/r^2   \label{BB2}
+\end{equation}
+for a uniform \(\delta>0\).
+
+\subsubsection{Displacing the mean}
+
+Put \(q=h/r,\ G(t)=\cosh(t)^\theta,\ P(u,b)=\mathbb E_u G(qS+b)\).
+The even convex function \(G\) satisfies
+\(G''/G=\theta(1-(1-\theta)\tanh^2 t)\le\theta\).
+For \(u,b\ge0\),
+\begin{equation}
+ P_{bb}\le\theta P,\qquad P_{ub}\le\theta h P,\qquad
+ P_{uu}\le\theta h^2(1-1/r)P.                                        \label{BB3}
+\end{equation}
+Indeed differentiating in \(u\) replaces one sign by the half-difference
+operator \(\partial_q F(x)=(F(x+q)-F(x-q))/2\) and contributes a factor counting choices
+of sign. For \(P_{ub}\) the resulting \(\partial_q G'\) is \(q\) times
+the average of \(G''\) on the symmetric interval of radius \(q\). For
+\(P_{uu}\) the term \(\partial_q^2 G\) is \(q^2\) times the average of
+\(G''\) over two independent such shifts.
+Bound \(G''\) by \(\theta G\), then use convexity in each shift to
+replace each uniform interval by its equally weighted endpoints.
+Replacing those unbiased signs by signs of mean \(u\) can only increase
+the expectation. Indeed the sum of the other signs stochastically
+dominates its negative by coupling each sign with its reflected law. The half-difference of an even
+convex function is odd and increasing, so its expectation after adding
+\(b\ge0\) is nonnegative. This proves \eqref{BB3}.
+
+Along rays into the positive quadrant the second directional derivative
+of \(\theta^{-1}\log P\) is thus bounded above by the corresponding
+quadratic form with entries \(h^2(1-1/r),h,1\), since the subtracted
+gradient square is nonnegative. The gradient at zero vanishes. For nonnegative \(u,b,s\), the mean-\(u\) law assigns at least as much mass to \(S=s\) as to \(S=-s\), and \(G(qs+b)\ge G(qs-b)\). Pairing opposite sums therefore proves \(P(u,b)\le P(|u|,|b|)\), so
+\[
+  F_\theta(u,b)\le F_*+
+      \tfrac12(h^2(1-1/r)u^2+2h|ub|+b^2).
+\]
+Set \(w=h\sqrt{1-1/r}\), \(k=w/2\). Since \(w+h\le2-D\) (direct for
+\(r=2\), and \(2h=1-2\tau\) otherwise), the first part of \eqref{BB2} follows
+from \(2|uv|\le u^2+v^2\).
+
+\subsubsection{A strict gap at zero}
+
+Let \(Y=f(qS)\) at mean zero and \(J(t)=\log\mathbb E_0 e^{tY}\).
+We have \(J(0)=0,\ J(1)=r f(q)\).
+For \(0\le t\le1\) and \(Y'\) an independent copy of \(Y\),
+\[
+ J''(t)=\frac{\mathbb E e^{t(Y+Y')}(Y-Y')^2}{2(\mathbb E e^{tY})^2}
+ \ge e^{-h^2/r}\operatorname{Var}Y ,
+\]
+by \(Y\ge0,\ J(1)\le h^2/(2r)\). For \(\sigma_i\) the independent unbiased
+signs, the products \(\sigma_i\sigma_j,\ i<j\), form an orthonormal system.
+The coefficient of \(Y\) on each product is the iterated half-difference \(\mathbb E_0\partial_q^2 f(qS_{r-2})\).
+It is at least \(q^2(1-h^2/r)\). To see this, divide by \(q^2\) and write the result as the
+average of \(f''\) after adding two independent uniform shifts on
+\([-q,q]\), and use \(f''(t)\ge1-t^2\). The shifted argument has second
+moment \(q^2(r-2+2/3)\le h^2/r\). Consequently
+\[
+ J''(t)\ge\frac{h^4}{2r^2}(1-1/r)(1-h^2/r)^3 .
+\]
+If \(J''\ge m_0\) throughout \([0,1]\), convexity of \(J(t)-m_0t^2/2\)
+shows that \(J(1)-J(\theta)/\theta\ge(1-\theta)m_0/2\).
+Also the derivative of \(f(hx)/x\) is at most \(h^2/2\), by integrating
+\(y f''(y)\le y\) from zero to \(hx\) and dividing by \(x^2\). It follows that
+\begin{equation}
+ \frac{f(\alpha h)}{\alpha}-F_*
+ \ge\frac{h^2\xi}{2r^2}\left[
+ (1-\tau)\frac{h^2}{2}(1-1/r)(1-h^2/r)^3-c\right].                     \label{BB4}
+\end{equation}
+For \(r\ge3\) and \(\tau=.001\), the term before subtracting \(c\)
+is at least its value at three, greater than \(0.063\).
+For \(r=2\), \(Y\) is equally likely to be \(0\) or \(b_0=f(h)\), so
+\(J''(t)=(b_0^2/4)\operatorname{sech}^2(t b_0/2)
+\ge(b_0^2/4)(1-b_0^2/4)\). Repeating the derivation with this sharper variance estimate, the corresponding coefficient is at least
+\[
+ (1-\tau)(h^2/2-h^4/12)^2(1-h^4/16)/h^2>0.066
+\]
+at \(h=11/20\), using \(h^2/2-h^4/12\le b_0\le h^2/2\).
+These estimates give \eqref{BB2} with \(\delta=10^{-6}\).
+For the asymptotic assertion take \(\tau\) small enough that
+\((1-\tau)(1/2-\tau)^2/2>(1-\epsilon)/8\) and then take \(r\)
+sufficiently large. This gives a positive uniform \(\delta(\epsilon)\).
+
+
+\subsection{An entropy obstruction for bounded-degree examples}
+
+Put \(\lambda=\delta\xi/r^2\) and set
+\[
+ z=\tanh(\alpha h),\qquad
+ I(z)=\tfrac12((1+z)\log(1+z)+(1-z)\log(1-z)),
+ \qquad a=I(z)/\alpha+2\lambda,\quad \eta=\lambda.
+\]
+The identity \(I(z)=\alpha h z-f(\alpha h)\) gives
+\begin{equation}
+ 0<a<hz<\log 2,\qquad I(z)/a<\alpha,\qquad hz-F_*-a-\eta\ge7\lambda. \label{G3}
+\end{equation}
+In particular \(I(z)<a\).
+
+We use the randomly thinned Hamming host from OpenAI's Chapter 10, Section 7~\cite{openai} and the all-\(r\) construction of EvolvingPrograms~\cite{fable}. The bounded-degree forbidden graph and its parameter choices below are the present construction.
+Use two labelled copies of \(\{-1,1\}^m\). Join opposite strings if their
+inner product is at least \(zm\). Keep vertices independently on both sides
+with probability \(p=\exp((a-\log2)m)\). With probability tending to one
+there are at most \(3e^{am}\) vertices and at least
+\(\exp((2a-I(z))m-o(m))\) edges. Indeed, the unthinned graph is regular
+of degree \(2^m\exp(-m I(z)+o(m))\) by the binomial estimate. The
+variance of the thinned edge count divided by the square of its mean is
+at most the reciprocal mean plus \(2/(2^m p)\), by counting edge pairs
+sharing a vertex. The vertex estimate follows from binomial concentration.
+
+For a discrete random variable \(X\) with law \(\mu\), write \(H(X)=-\sum_x\mu(x)\log\mu(x)\), with \(0\log0=0\). For any fixed number of ordered, distinct retained vertices, let \(X\) be
+the random vector formed by reading one common uniformly random coordinate
+of their strings. With probability tending to one, \textbf{every} such list of
+length \(\ell\), up to any fixed bound, satisfies
+\begin{equation}
+                  H(X)\ge(\log2-a-\eta)\ell.                           \label{G4}
+\end{equation}
+For fixed sides and length, there are at most \((m+1)^{2^\ell}\) empirical
+column laws, and at most \(\exp(m H(X))\) arrays for each law. Distinctness of
+the labelled vertices makes the retention probability \(p^\ell\). A union
+bound, including the at most \(2^\ell\) side assignments, proves \eqref{G4}.
+A string may occur on both sides, since those are distinct vertices.
+
+We now construct a fixed forbidden graph incompatible with \eqref{G4} and
+correlation at least \(z\) on every edge. Taking \(m=\lfloor\log(n/3)/a\rfloor\) and padding with isolated vertices gives a lower exponent greater than \(2-\alpha\).
+
+\subsection{Fractional moments along successive layers}
+
+Take disjoint sets \(V_0,\ldots,V_d\), with positive integer sizes \(L_i=|V_i|\) satisfying \(\theta L_i\le D L_{i-1}\). Each vertex
+in \(V_i\), \(i\ge1\), chooses \(r\) parents independently and uniformly with
+replacement from \(V_{i-1}\). The choices at different vertices are independent.
+Keep the slots distinguished, even for repeated parents. Put
+\(V=\sum_{i=0}^d\theta^i L_i\).
+For a sign vector \(x\) on layer \(i-1\), let \(S_j(x)\) be the sum
+of the signs in the parent slots of \(j\in V_i\), and write
+\[
+ E_i(x,y)=(h/r)\sum_{j\in V_i} y_j S_j(x).
+\]
+The following quantities depend on the chosen graph. The expectations
+in the definition are over independent uniform signs on the indicated layer.
+\[
+ Z_{d+1}=1,\qquad Z_i(x)=\mathbb E_y e^{E_i(x,y)} Z_{i+1}(y)^\theta
+ \quad(1\le i\le d),\qquad Z_0=\mathbb E_x Z_1(x)^\theta.
+\]
+
+\subsubsection{Why a copy forces a large value}
+
+Suppose a graph on the same layers keeps all except \(m_i\) of the original
+edge occurrences between layers \(i-1\) and \(i\), counted by slot. It may
+have additional edges. If it embeds in the host satisfying \eqref{G4}, read the vector
+\(X^i\) on each layer from the same random coordinate. The conditional entropy
+deficit \(b_i=L_i\log2-H(X^i\mid X^0,\ldots,X^{i-1})\) satisfies
+\(\sum_{i=0}^t b_i\le(a+\eta)\sum_{i=0}^t L_i\) for every \(t\).
+Summation by parts with decreasing weights gives
+\(\sum\theta^i b_i\le(a+\eta)V\).
+For laws \(P,U\), put \(\mathrm{KL}(P\|U)=\sum_xP(x)\log(P(x)/U(x))\). Jensen applied to \(e^W U/P\) gives \(\log\mathbb E_U e^W\ge\mathbb E_P W-\mathrm{KL}(P\|U)\). Apply this inequality
+at each step, with \(U\) uniform and \(P\) the conditional law given all
+earlier layers. Starting at the root, the resulting expected log partition
+terms telescope, multiplying by \(\theta\) each time. Thus
+\begin{equation}
+ \log Z_0\ \ge\ \sum_{i=1}^d\theta^i\mathbb E E_i(X^{i-1},X^i)
+                     -\sum_{i=0}^d\theta^i b_i
+ \ \ge\ hz(V-L_0)-(a+\eta)V-(2h/r)\sum_{i=1}^d\theta^i m_i .           \label{G5}
+\end{equation}
+Even removed occurrences have correlation at least \(-1\). No independence
+between the assigned signs and the graph is needed.
+
+\subsubsection{Averaging the fractional powers}
+
+Use \(\mathbf E\) for expectation over the random graph. Write
+\(\bar x\) for a mean of signs. For \(1\le i\le d\) we claim
+\begin{equation}
+ \mathbf E Z_i(x)^\theta \le
+     \exp(R_i+\theta L_i k\bar x^2),\qquad
+ R_{d+1}=0,\quad R_i=\theta L_i F_*+\theta R_{i+1}+\log(L_i+1).        \label{G6}
+\end{equation}
+To prove this backwards, split the defining sum for \(Z_i\) by
+\(v=\bar y\) and use \((\sum a_v)^\theta\le\sum a_v^\theta\).
+For each \(v\), the contribution before taking its power is exactly
+\[
+ e^{-wv^2 L_i}\prod_{j\in V_i}\cosh(h S_j(x)/r+wv)\,
+   \mathbb E_{\mu_v}\big[1_{\{\bar y=v\}}Z_{i+1}(y)^\theta\big],
+\]
+where \(\mu_v\) gives independent signs with fields \(h S_j(x)/r+wv\)
+(probabilities proportional to the exponential of field times sign).
+Keep the present parent choices fixed. By Jensen, the expectation over future
+choices of the bracket to power \(\theta\) is at most
+\[
+  \big(\sup_{\bar y=v}\mathbf E Z_{i+1}(y)^\theta\big)^\theta
+  \le \exp(\theta R_{i+1}+\theta^2 L_{i+1} k v^2).
+\]
+For \(i=d\) the bracket is at most one and we may use this same upper bound
+with the fictitious \(L_{d+1}=B L_d\). Now the parent sums in the product
+are independent, each distributed as \(S\) with mean sign \(\bar x\).
+The remaining factors to power \(\theta\) average to
+\(\exp(\theta L_i(F_\theta(\bar x,wv)-wv^2))\).
+By \eqref{BB2} the \(v^2\) terms have nonpositive sum since \(\theta L_{i+1}\le D L_i\).
+Summing over at most \(L_i+1\) values proves \eqref{G6}.
+
+At the root we may simply use \(\bar x^2\le1\). Hence
+\begin{equation}
+ \log\mathbf E Z_0\le F_*(V-L_0)+D k L_0+
+              \sum_{i=1}^d\theta^{i-1}\log(L_i+1).                    \label{G7}
+\end{equation}
+This fractional-moment argument allows a bounded ratio of layer sizes.
+A direct simultaneous concentration bound for every assignment of signs
+would need to distinguish a gap of order \(r^{-2}\).
+
+
+\subsection{The balanced layers}
+
+Take \(L_i=\lfloor B L_{i-1}\rfloor\).
+In pair \(i\), give every parent exactly \(r+l\) distinguishable slots.
+Choose a uniform random permutation of the \(M_i=(r+l)L_{i-1}\) slots,
+and give the first \(r L_i\) entries to the children in consecutive blocks
+of length \(r\), ignoring the remaining fewer than \(r\) entries.
+Choose the permutations independently for different layer pairs.
+
+For any fixed sign assignment of mean \(u\) to the preceding layer, the
+sequence of parent signs in this permutation has the law of \(M_i\)
+independent signs of mean \(u\), conditioned on having exactly the mean
+number of plus signs. This event has probability at least \(1/(M_i+1)\),
+since its count is a binomial mode, including at the degenerate endpoints.
+Consequently any nonnegative function of the parent signs in the used
+positions has expectation at most \(M_i+1\) times its independent expectation.
+
+Use the weighted sum \(V=\sum_{i=0}^d\theta^iL_i\) and the partition functions defined above. The proof of \eqref{G6} applies, with the extra summand \(\log(M_i+1)\) in \(R_i\).
+Indeed after Jensen over the future the product in the present layer
+is a nonnegative function of the parent signs for fixed input, and
+\(\theta L_{i+1}\le D L_i\) suffices for the cancellation. Therefore
+\begin{equation}
+ \log\mathbf E Z_0\le F_*(V-L_0)+D k L_0+
+ \sum_{i=1}^d\theta^{i-1}\log((M_i+1)(L_i+1)).                          \label{BB5}
+\end{equation}
+
+For clarity we give the sizes and the error budget. Write \(\lambda=\delta\xi/r^2\).
+Take \(d\) minimal with \((1+\tau\xi/2)^d\ge100/\lambda\).
+For \(L_0\ge2/(\tau\xi)\), each ratio \(\theta L_i/L_{i-1}\)
+is at least \(1+\tau\xi/2\). In particular \(V\ge100L_0/\lambda\).
+Moreover \(d=O(\xi^{-1}\log r)=O(r\log r)\) and
+\(B^d\le\exp(2\xi d)=r^{O(1)}\).
+
+Let \(Q\) count cycles shorter than \(g\), including parallel pairs.
+Assume \(L_0\ge2g\). For a prescribed cycle of length \(s<g\), expose the
+required positions in the permutations one at a time. Each specified
+parent has conditional probability at most
+\((r+l)/(M_i-s)\le 2/L_{i-1}\) in a fresh position. There are at most \((d+1)2^s\) layer itineraries, there are at most \(r\) position choices per edge and the product
+of layer ratios for a cycle is at most \(B^{s/2}\). Hence
+\[
+ \mathbf E Q\le(d+1)\sum_{s=2}^{g-1}(4r\sqrt B)^s .
+\]
+
+Take \(L_0=\lceil(K_0r)^{K_0g}\rceil\) with \(K_0\) sufficiently large.
+Besides the preceding size conditions, require
+\[
+  L_0>100(3r)^{g+2},\qquad 4g\mathbf E Q<L_0/10,\qquad
+  \log4+\sum_{i=1}^d\theta^{i-1}\log((M_i+1)(L_i+1))\le L_0.
+\]
+These choices are possible uniformly because the sum of logarithms is
+\(O(d\log(rL_0))\) by the bound on \(B^d\). The chance that two of
+the unused slots of pair one belong to the same parent is at most
+\(\binom r2 (r+l-1)/(M_1-1)<1/4\). By Markov and a union bound we can
+fix the graph with \(Z_0\le4\mathbf E Z_0,\ Q\le4\mathbf E Q\), and
+no such collision. Thus the vertices in \(V_0\) have degree at least
+\(r+l-1\ge r\). At every other level there are \(r\) backward slots at
+each child. The overall maximum degree is at most \(2r+l\).
+
+\subsection{Removing short cycles by switches}
+
+Choose an edge \(ab\) of any short cycle, with \(a\) the parent.
+Choose another edge \(a'b'\) of the same pair, with \(a'\) the parent, on
+no short cycle and with both endpoints at distance at least \(g\) from
+both \(a,b\). This is possible because at most \(gQ\) occurrences belong
+to short cycles and fewer than \(4(3r)^{g+1}\) are too near \(a,b\),
+whereas the pair has at least \(rL_0\) edges.
+
+Replace the chosen edges by \(ab',a'b\). A new cycle using just one of
+the new edges has length at least \(g+1\). One using both either has
+a path between the two old endpoint sets, already of length at least
+\(g\), or uses an old path from \(a'\) to \(b'\) avoiding \(a'b'\),
+of length at least \(g-1\) since that edge was clean. No short cycle
+is created. Thus at most \(Q\) switches suffice. Connect the whole
+components by the component switch described below. Every component meets the first layer pair. Its restriction there has minimum degree at least two, so it contains a cycle. Take one cycle edge in each of two components and exchange their child endpoints. Removing the chosen edges preserves internal connectedness because they are not bridges. The two cross edges merge the components. Every new cycle uses both cross edges and an old path of length at least \(g-1\) in each component, so its length is at least \(2g\). Repeating uses at most \(L_0+L_1\) switches. All switches preserve
+ the degrees in each layer pair. The resulting graph has the required
+degrees, girth, connectivity and degeneracy. Its order satisfies the
+claim by the bounds on \(L_0,B^d,d\).
+
+At most \(2Q+2(L_0+L_1)\le7L_0\) original occurrences were lost, even
+before weighting. With \(z=\tanh(\alpha h),\ a=I(z)/\alpha+2\lambda,\ \eta=\lambda\),
+Equation~\eqref{BB2} implies \(hz-F_*-a-\eta\ge7\lambda\).
+The upper bound \eqref{BB5} gives
+\(\log Z_0\le F_*(V-L_0)+2L_0\), whereas a copy would imply, by \eqref{G5},
+\(\log Z_0\ge hz(V-L_0)-(a+\eta)V-7L_0\).
+The lower bound exceeds the upper bound by at least \(7\lambda V-(9+hz-F_*)L_0>0\), since \(0<hz-F_*<1\) and \(V\ge100L_0/\lambda\).
+The entropy-host construction above proves Theorem~\ref{degree}.
+
+The examples in Theorem~\ref{degree} may also have equal colour class sizes.
+Take two copies with opposite colourings and join two level-zero vertices by one edge.
+Each root originally has degree at most \(r+l\), so its new degree is at most \(r+l+1\le2r+l\).
+The joining edge is a bridge, so girth and connectedness are preserved.
+Deleting positive levels in reverse order leaves just this edge and isolated vertices, so degeneracy remains \(r\).
+The old example remains a subgraph, preserving the extremal lower bound, and the order only doubles.
+This observation does not assert a three-layer presentation for the balanced graph and is not an addendum to Theorem~\ref{lower}.
+\section{What is sharp and what remains open?}
+
+For the \textbf{enlarged} graphs the exponents in Theorem~\ref{upper} cannot be decreased in
+general, even for one fixed example at each \(r\). With three layers
+give \(t\) ordinary vertices of \(L_1\) the same \(r\) parents.
+The new vertex in \(L_2\) supplies one more neighbour to all of
+them. With four layers instead give \(t\) ordinary vertices of
+\(L_2\) the same \(r\) ordinary parents in \(L_1\). The new vertices
+in \(L_1,L_3\) supply two more neighbours. These graphs contain
+\(K_{s,t}\) with \(s=r+1,r+2\), respectively. Taking \(t>(s-1)!\),
+the projective norm graph construction of Alon, R\'onyai and Szab\'o~\cite{ars}
+gives matching lower bounds. The earlier norm graphs are due to Koll\'ar, R\'onyai and Szab\'o~\cite{krs}. See also Bayer et al.~\cite{norm}.
+
+For the \textbf{original} graphs, the layer restriction is substantial.
+Fix \(m\ge2\). On each side of a bipartition take \(m+1\) centres
+and give each \(m+1\) private leaves in the other part. Add a
+vertex to each part and join it to every vertex in the opposite
+part, including the other new vertex. The resulting graph is
+connected and 2-degenerate. Delete the original leaves, then the
+centres, then the last edge. Its minimum degree is two.
+
+Suppose it had consecutive layers with at most \(m\) parents per
+vertex. The universal vertices are on consecutive levels \(i,i+1\).
+Every original centre on the side of the first is on level \(i\)
+or \(i+2\), by adjacency to the second. At level \(i+2\) it would
+have all its neighbours on level \(i+1\), by universality of the
+first, which would give it too many parents.
+All these centres must therefore be on level \(i\), giving the
+second universal vertex at least \(m+1\) parents. This rules out
+every choice of levels with the proposed bound, including levels
+in any larger graph containing the example.
+
+The argument leaves two distinct questions.
+
+\begin{enumerate}
+\item Can the exponent \(2-1/(r+1)\) hold for towers of every fixed depth?
+   Our proof pays both indicator terms at an interior step. The
+   sharp examples with added vertices have larger degeneracy.
+\item Can one improve \(2-1/(4r)\) for all bipartite graphs of
+   degeneracy \(r\), with an improvement depending only on \(r\)?
+   An older parent need not be adjacent to the anchor in \eqref{A7}.
+   The example above prevents reducing this to a choice of levels
+   with some larger but bounded number of parents.
+\end{enumerate}
+\subsection{Complete subset towers}
+Let \(T_{r,d}(l)\) start with \(l\) vertices in layer zero. At each successive level add one vertex for every \(r\)-subset of the preceding level, adjacent to that subset. The construction is fixed once \(r,d,l\) are fixed. For \(d=2\),
+\[
+\lim_{l\to\infty}\liminf_{n\to\infty}\log_n\operatorname{ex}(n,T_{r,2}(l))
+=\lim_{l\to\infty}\limsup_{n\to\infty}\log_n\operatorname{ex}(n,T_{r,2}(l))
+=2-\frac1{r+1}.
+\]
+Indeed, use Theorem~\ref{lower} with girth at least six. Every noninitial vertex has exactly \(r\) parents and two vertices in the same layer have different parent sets, since otherwise they create a four-cycle. Embed layer zero into a sufficiently large initial set, then embed the next layers by their parent subsets. The lower bound transfers because the example is a subgraph of the tower. The tower is monotone in \(l\), and Theorem~\ref{upper} supplies the upper bound. For every fixed \(d\ge3\), the corresponding tower limits lie between \(2-1/(r+1)\) and \(2-1/(r+2)\). Whether the lower endpoint is the correct value at all fixed depths remains open.
+
+The distinction from blown-up trees persists under arbitrary embeddings and any fixed increase of the parent parameter. Fix \(r'\ge2\) and take \(l>2r'+2\). Then \(T_{2,2}(l)\), which belongs to \(\mathcal C_{r,2}\) for every \(r\ge2\), is not a subgraph of any \((r',t)\)-blown-up tree, regardless of \(t\) and depth. To see this, contract each block in Definition 1.8 of~\cite{gjn} to a node. The resulting block graph is a rooted tree, and all neighbours of a block in its parent block lie in one set of size \(r'\).
+
+Suppose an embedding existed and let \(M\) be the middle layer of the tower. Every pair of its vertices has a distinct common neighbour in the terminal layer. Their occupied blocks have the same parity in the block tree and pairwise distance at most two. If more than one block is occupied, they are neighbours of a common node \(c\). For a vertex of \(M\) in a child block of \(c\), all the terminal vertices pairing it with vertices of \(M\) outside its block lie in block \(c\). The parent cap implies that at most \(r'\) vertices of \(M\) lie outside that child block. Since \(|M|=\binom l2>2r'\), there is at most one occupied child block, and at most one occupied parent block. Consequently, whether one or several blocks are occupied, some block \(Q\) contains all but at most \(r'\) vertices of \(M\).
+
+Every initial vertex has \(l-1\) middle neighbours, hence more than \(r'\) neighbours in \(Q\). Its block must be the parent of \(Q\), since a child block has at most \(r'\) neighbours in its parent. Thus all \(l\) initial vertices lie in the parent block of \(Q\) and have neighbours in \(Q\). They must all belong to its parent set of size \(r'\), contradicting \(l>r'\).
+
+\section*{AI assistance and verification}
+The accompanying programs check selected inequalities and sampling identities in finite cases. The proofs are independent of the programs. AI assisted with mathematical exploration, writing, literature checks and review. The author is responsible for the paper.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{erdos} P. Erd\H{o}s, Some recent results on extremal problems in graph theory, in \emph{Theory of Graphs, International Symposium, Rome 1966}, Gordon and Breach, 1967, 117--123.
+\bibitem{es84} P. Erd\H{o}s and M. Simonovits, Cube-supersaturated graphs and related problems, in \emph{Progress in Graph Theory}, Academic Press, 1984, 203--218. \url{https://www.renyi.hu/~p_erdos/1984-04.pdf}.
+\bibitem{openai} OpenAI, \emph{Ten Advances in Mathematics and Theoretical Computer Science}, August 2026, Chapter 10, ``Counterexamples to the Compactness and Degeneracy Conjectures for Extremal Numbers'', pp.~236--249. \url{https://cdn.openai.com/pdf/ten-proofs-oai.pdf}.
+\bibitem{fable} Fable 5, Opus 5 and C. Lewis, \emph{The Erd\H{o}s--Simonovits degeneracy conjecture is false for all \(r\ge2\)}, 2026, Theorem 1.2 and Corollary 1.4. \url{https://github.com/EvolvingPrograms/erdos-simonovits-degeneracy/blob/main/paper/theorems.pdf}.
+\bibitem{aks} N. Alon, M. Krivelevich and B. Sudakov, Tur\'an numbers of bipartite graphs and related Ramsey-type questions, \emph{Combin. Probab. Comput.} \textbf{12} (2003), 477--494. \printdoi{10.1017/S0963548303005741}.
+\bibitem{furedi} Z. F\"uredi, On a Tur\'an type problem of Erd\H{o}s, \emph{Combinatorica} \textbf{11} (1991), 75--79. \printdoi{10.1007/BF01375476}.
+\bibitem{survey} Z. F\"uredi and M. Simonovits, The history of degenerate (bipartite) extremal graph problems, in \emph{Erd\H{o}s Centennial}, 2013, 169--264. \printdoi{10.1007/978-3-642-39286-3_7}. \href{https://arxiv.org/abs/1306.5167}{arXiv:1306.5167}.
+\bibitem{problem} T. Bloom (ed.), \emph{Erd\H{o}s Problems}, Problem 146, consulted 23 December 2026. \url{https://www.erdosproblems.com/146}.
+\bibitem{gjn} A. Grzesik, O. Janzer and Z. L. Nagy, The Tur\'an number of blow-ups of trees, \emph{J. Combin. Theory Ser. B} \textbf{156} (2022), 299--309. \printdoi{10.1016/j.jctb.2022.05.004}. \href{https://arxiv.org/abs/1904.07219}{arXiv:1904.07219}.
+\bibitem{jl} T. Jiang and S. Longbrake, Tree-degenerate graphs and nested dependent random choice, \emph{SIAM J. Discrete Math.} \textbf{37} (2023), 1805--1817. \printdoi{10.1137/22M1483554}. \href{https://arxiv.org/abs/2201.10699}{arXiv:2201.10699}.
+\bibitem{wy} L. Wang and C. Yang, The Tur\'an number of the Cartesian product of trees via star-flip, 2026, version 2. \href{https://arxiv.org/abs/2607.28295}{arXiv:2607.28295}.
+\bibitem{ld} C. Liu and J. Dai, A leaf condition for the Bukh--Conlon conjecture, 2026. \href{https://arxiv.org/abs/2612.34985}{arXiv:2612.34985}.
+\bibitem{krs} J. Koll\'ar, L. R\'onyai and T. Szab\'o, Norm-graphs and bipartite Tur\'an numbers, \emph{Combinatorica} \textbf{16} (1996), 399--406. \printdoi{10.1007/BF01261323}.
+\bibitem{ars} N. Alon, L. R\'onyai and T. Szab\'o, Norm-graphs, variations and applications, \emph{J. Combin. Theory Ser. B} \textbf{76} (1999), 280--290. \printdoi{10.1006/jctb.1999.1906}.
+\bibitem{norm} T. Bayer, T. M\'esz\'aros, L. R\'onyai and T. Szab\'o, Exploring projective norm graphs, 2019. \href{https://arxiv.org/abs/1908.05190}{arXiv:1908.05190}.
+
+\bibitem{cl} D. Conlon and J. Lee, On the extremal number of subdivisions, \emph{Int. Math. Res. Not.} \textbf{2021} (2021), 9122--9145. \printdoi{10.1093/imrn/rnz088}.
+\bibitem{st} B. Sudakov and I. Tomon, Tur\'an number of bipartite graphs with no \(K_{t,t}\), \emph{Proc. Amer. Math. Soc.} \textbf{148} (2020), 2811--2818. \printdoi{10.1090/proc/15042}.
+\bibitem{janzer} O. Janzer, Disproof of a conjecture of Erd\H{o}s and Simonovits on the Tur\'an number of graphs with minimum degree 3, \emph{Int. Math. Res. Not.} \textbf{2023} (2023), 8478--8494. \printdoi{10.1093/imrn/rnac076}.
+\bibitem{es70} P. Erd\H{o}s and M. Simonovits, Some extremal problems in graph theory, in \emph{Combinatorial Theory and its Applications I}, North-Holland, 1970, 377--390. \url{https://www.renyi.hu/~miki/1970-22ErdSimCube.pdf}.
+\bibitem{fw} Z. F\"uredi and D. B. West, Ramsey theory and bandwidth of graphs, \emph{Graphs Combin.} \textbf{17} (2001), 463--471. \printdoi{10.1007/PL00013410}.
+\bibitem{kst} T. K\H{o}v\'ari, V. T. S\'os and P. Tur\'an, On a problem of K. Zarankiewicz, \emph{Colloq. Math.} \textbf{3} (1954), 50--57. \printdoi{10.4064/cm-3-1-50-57}.
+\bibitem{cfs} D. Conlon, J. Fox and B. Sudakov, An approximate version of Sidorenko's conjecture, \emph{Geom. Funct. Anal.} \textbf{20} (2010), 1354--1366. \printdoi{10.1007/s00039-010-0097-0}.
+\bibitem{kll} J. H. Kim, C. Lee and J. Lee, Two approaches to Sidorenko's conjecture, \emph{Trans. Amer. Math. Soc.} \textbf{368} (2016), 5057--5074. \printdoi{10.1090/tran/6487}.
+\bibitem{ckll} D. Conlon, J. H. Kim, C. Lee and J. Lee, Some advances on Sidorenko's conjecture, \emph{J. Lond. Math. Soc.} \textbf{98} (2018), 593--608. \printdoi{10.1112/jlms.12142}.
+\end{thebibliography}
+\end{document}
