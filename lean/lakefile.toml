@@ -1,0 +1,20 @@
+name = "layered_lean"
+version = "0.1.0"
+keywords = ["math", "combinatorics", "extremal-graph-theory", "degeneracy", "lean4"]
+defaultTargets = ["Layered", "Checks"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+warningAsError = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.34.1"
+
+[[lean_lib]]
+name = "Layered"
+
+[[lean_lib]]
+name = "Checks"

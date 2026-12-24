@@ -7,3 +7,5 @@ __pycache__/
 *.toc
 *.synctex.gz
 /build/
+
+lean/.lake/
